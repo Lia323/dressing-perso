@@ -1,0 +1,505 @@
+{
+  "_note": "Mots que l'IA compare aux images. fr = ce qui s'affiche, en = la phrase donnée au modèle (il comprend mieux l'anglais). Les vecteurs sont calculés à l'avance par outils-ia/calculer-textes.mjs.",
+  "styles": [
+    {
+      "fr": "Dark academia",
+      "en": "dark academia style outfit, tweed, plaid, burgundy and brown, scholarly"
+    },
+    {
+      "fr": "Rétro",
+      "en": "retro vintage style outfit"
+    },
+    {
+      "fr": "Coquette",
+      "en": "coquette style outfit, bows, lace, feminine and girly"
+    },
+    {
+      "fr": "Parisien",
+      "en": "parisian chic style outfit, effortless french elegance"
+    },
+    {
+      "fr": "Minimaliste",
+      "en": "minimalist style outfit, clean lines, neutral colors"
+    },
+    {
+      "fr": "Old money",
+      "en": "old money quiet luxury style outfit"
+    },
+    {
+      "fr": "Bohème",
+      "en": "boho bohemian style outfit, flowy, earthy"
+    },
+    {
+      "fr": "Streetwear",
+      "en": "streetwear style outfit, hoodie, sneakers, oversized"
+    },
+    {
+      "fr": "Preppy",
+      "en": "preppy style outfit, collegiate, polo, pleated skirt"
+    },
+    {
+      "fr": "Romantique",
+      "en": "romantic style outfit, soft, florals, ruffles"
+    },
+    {
+      "fr": "Grunge",
+      "en": "grunge style outfit, flannel, ripped, dark"
+    },
+    {
+      "fr": "Sporty",
+      "en": "sporty athleisure outfit, leggings, sneakers"
+    },
+    {
+      "fr": "Y2K",
+      "en": "y2k style outfit, early 2000s fashion"
+    },
+    {
+      "fr": "Casual",
+      "en": "casual everyday outfit, jeans and t-shirt"
+    },
+    {
+      "fr": "Chic",
+      "en": "elegant chic style outfit"
+    },
+    {
+      "fr": "Rock",
+      "en": "rock style outfit, leather jacket, black"
+    },
+    {
+      "fr": "Western",
+      "en": "western cowboy style outfit, cowboy boots, denim, suede"
+    },
+    {
+      "fr": "Scandinave",
+      "en": "scandinavian style outfit, understated, cozy knit"
+    },
+    {
+      "fr": "Balletcore",
+      "en": "balletcore style outfit, ballet flats, wrap top, soft pink"
+    },
+    {
+      "fr": "Cottagecore",
+      "en": "cottagecore style outfit, prairie dress, countryside"
+    },
+    {
+      "fr": "Bureau",
+      "en": "business office outfit, tailored blazer, trousers"
+    },
+    {
+      "fr": "Glamour",
+      "en": "glamorous evening outfit, sequins, satin"
+    },
+    {
+      "fr": "Années 70",
+      "en": "1970s style outfit, flared pants, suede, earthy tones"
+    },
+    {
+      "fr": "Années 90",
+      "en": "1990s style outfit, slip dress, baggy jeans"
+    },
+    {
+      "fr": "Gothique",
+      "en": "gothic style outfit, all black, dramatic"
+    },
+    {
+      "fr": "Gorpcore",
+      "en": "gorpcore outdoor style outfit, technical jacket, hiking"
+    },
+    {
+      "fr": "Clean girl",
+      "en": "clean girl aesthetic outfit, polished basics, slicked back"
+    },
+    {
+      "fr": "Mod",
+      "en": "1960s mod style outfit, mini dress, geometric"
+    }
+  ],
+  "types": {
+    "4": [
+      {
+        "fr": "T-shirt",
+        "cat": "Hauts",
+        "en": "a t-shirt",
+        "g": "m"
+      },
+      {
+        "fr": "Chemise",
+        "cat": "Hauts",
+        "en": "a button-up shirt",
+        "g": "f"
+      },
+      {
+        "fr": "Chemisier",
+        "cat": "Hauts",
+        "en": "a blouse",
+        "g": "m"
+      },
+      {
+        "fr": "Pull",
+        "cat": "Hauts",
+        "en": "a knit sweater",
+        "g": "m"
+      },
+      {
+        "fr": "Gilet",
+        "cat": "Hauts",
+        "en": "a cardigan",
+        "g": "m"
+      },
+      {
+        "fr": "Sweat",
+        "cat": "Hauts",
+        "en": "a sweatshirt or hoodie",
+        "g": "m"
+      },
+      {
+        "fr": "Débardeur",
+        "cat": "Hauts",
+        "en": "a tank top",
+        "g": "m"
+      },
+      {
+        "fr": "Top",
+        "cat": "Hauts",
+        "en": "a crop top",
+        "g": "m"
+      },
+      {
+        "fr": "Blazer",
+        "cat": "Vestes et manteaux",
+        "en": "a blazer",
+        "g": "m"
+      },
+      {
+        "fr": "Veste",
+        "cat": "Vestes et manteaux",
+        "en": "a jacket",
+        "g": "f"
+      },
+      {
+        "fr": "Veste en jean",
+        "cat": "Vestes et manteaux",
+        "en": "a denim jacket",
+        "g": "f"
+      },
+      {
+        "fr": "Blouson en cuir",
+        "cat": "Vestes et manteaux",
+        "en": "a leather jacket",
+        "g": "m"
+      },
+      {
+        "fr": "Manteau",
+        "cat": "Vestes et manteaux",
+        "en": "a long wool coat",
+        "g": "m"
+      },
+      {
+        "fr": "Trench",
+        "cat": "Vestes et manteaux",
+        "en": "a trench coat",
+        "g": "m"
+      },
+      {
+        "fr": "Doudoune",
+        "cat": "Vestes et manteaux",
+        "en": "a puffer jacket",
+        "g": "f"
+      }
+    ],
+    "5": [
+      {
+        "fr": "Mini-jupe",
+        "cat": "Bas",
+        "en": "a mini skirt",
+        "g": "f"
+      },
+      {
+        "fr": "Jupe midi",
+        "cat": "Bas",
+        "en": "a midi skirt",
+        "g": "f"
+      },
+      {
+        "fr": "Jupe longue",
+        "cat": "Bas",
+        "en": "a long maxi skirt",
+        "g": "f"
+      },
+      {
+        "fr": "Jupe plissée",
+        "cat": "Bas",
+        "en": "a pleated skirt",
+        "g": "f"
+      }
+    ],
+    "6": [
+      {
+        "fr": "Jean",
+        "cat": "Bas",
+        "en": "jeans",
+        "g": "m"
+      },
+      {
+        "fr": "Pantalon large",
+        "cat": "Bas",
+        "en": "wide leg trousers",
+        "g": "m"
+      },
+      {
+        "fr": "Pantalon de tailleur",
+        "cat": "Bas",
+        "en": "tailored trousers",
+        "g": "m"
+      },
+      {
+        "fr": "Legging",
+        "cat": "Bas",
+        "en": "leggings",
+        "g": "m"
+      },
+      {
+        "fr": "Jogging",
+        "cat": "Bas",
+        "en": "jogging sweatpants",
+        "g": "m"
+      },
+      {
+        "fr": "Short",
+        "cat": "Bas",
+        "en": "shorts",
+        "g": "m"
+      },
+      {
+        "fr": "Pantalon cargo",
+        "cat": "Bas",
+        "en": "cargo pants",
+        "g": "m"
+      }
+    ],
+    "7": [
+      {
+        "fr": "Robe courte",
+        "cat": "Robes",
+        "en": "a short dress",
+        "g": "f"
+      },
+      {
+        "fr": "Robe midi",
+        "cat": "Robes",
+        "en": "a midi dress",
+        "g": "f"
+      },
+      {
+        "fr": "Robe longue",
+        "cat": "Robes",
+        "en": "a long maxi dress",
+        "g": "f"
+      },
+      {
+        "fr": "Robe pull",
+        "cat": "Robes",
+        "en": "a knit sweater dress",
+        "g": "f"
+      },
+      {
+        "fr": "Combinaison",
+        "cat": "Robes",
+        "en": "a jumpsuit",
+        "g": "f"
+      }
+    ],
+    "9": [
+      {
+        "fr": "Baskets",
+        "cat": "Chaussures",
+        "en": "sneakers",
+        "g": "fp"
+      },
+      {
+        "fr": "Bottes",
+        "cat": "Chaussures",
+        "en": "tall boots",
+        "g": "fp"
+      },
+      {
+        "fr": "Bottines",
+        "cat": "Chaussures",
+        "en": "ankle boots",
+        "g": "fp"
+      },
+      {
+        "fr": "Escarpins",
+        "cat": "Chaussures",
+        "en": "high heel pumps",
+        "g": "mp"
+      },
+      {
+        "fr": "Mocassins",
+        "cat": "Chaussures",
+        "en": "loafers",
+        "g": "mp"
+      },
+      {
+        "fr": "Ballerines",
+        "cat": "Chaussures",
+        "en": "ballet flats",
+        "g": "fp"
+      },
+      {
+        "fr": "Sandales",
+        "cat": "Chaussures",
+        "en": "sandals",
+        "g": "fp"
+      }
+    ],
+    "16": [
+      {
+        "fr": "Sac à main",
+        "cat": "Sacs",
+        "en": "a handbag",
+        "g": "m"
+      },
+      {
+        "fr": "Sac bandoulière",
+        "cat": "Sacs",
+        "en": "a crossbody bag",
+        "g": "m"
+      },
+      {
+        "fr": "Sac épaule",
+        "cat": "Sacs",
+        "en": "a shoulder bag",
+        "g": "m"
+      },
+      {
+        "fr": "Cabas",
+        "cat": "Sacs",
+        "en": "a tote bag",
+        "g": "m"
+      },
+      {
+        "fr": "Sac à dos",
+        "cat": "Sacs",
+        "en": "a backpack",
+        "g": "m"
+      },
+      {
+        "fr": "Pochette",
+        "cat": "Sacs",
+        "en": "a clutch",
+        "g": "f"
+      }
+    ],
+    "17": [
+      {
+        "fr": "Écharpe",
+        "cat": "Accessoires",
+        "en": "a knit scarf",
+        "g": "f"
+      },
+      {
+        "fr": "Foulard",
+        "cat": "Accessoires",
+        "en": "a silk scarf",
+        "g": "m"
+      }
+    ],
+    "1": [
+      {
+        "fr": "Bonnet",
+        "cat": "Accessoires",
+        "en": "a beanie",
+        "g": "m"
+      },
+      {
+        "fr": "Chapeau",
+        "cat": "Accessoires",
+        "en": "a hat",
+        "g": "m"
+      },
+      {
+        "fr": "Casquette",
+        "cat": "Accessoires",
+        "en": "a baseball cap",
+        "g": "f"
+      },
+      {
+        "fr": "Béret",
+        "cat": "Accessoires",
+        "en": "a beret",
+        "g": "m"
+      }
+    ],
+    "8": [
+      {
+        "fr": "Ceinture",
+        "cat": "Accessoires",
+        "en": "a belt",
+        "g": "f"
+      }
+    ],
+    "3": [
+      {
+        "fr": "Lunettes de soleil",
+        "cat": "Accessoires",
+        "en": "sunglasses",
+        "g": "fp"
+      }
+    ]
+  },
+  "motifs": [
+    {
+      "fr": "",
+      "en": "plain solid color"
+    },
+    {
+      "fr": "à carreaux",
+      "en": "plaid tartan checked pattern"
+    },
+    {
+      "fr": "rayé",
+      "en": "striped pattern",
+      "formes": [
+        "rayé",
+        "rayée",
+        "rayés",
+        "rayées"
+      ]
+    },
+    {
+      "fr": "fleuri",
+      "en": "floral print",
+      "formes": [
+        "fleuri",
+        "fleurie",
+        "fleuris",
+        "fleuries"
+      ]
+    },
+    {
+      "fr": "à pois",
+      "en": "polka dot pattern"
+    },
+    {
+      "fr": "léopard",
+      "en": "leopard print"
+    },
+    {
+      "fr": "en jean",
+      "en": "denim fabric"
+    },
+    {
+      "fr": "en cuir",
+      "en": "leather"
+    },
+    {
+      "fr": "en maille",
+      "en": "chunky knit"
+    },
+    {
+      "fr": "pied-de-poule",
+      "en": "houndstooth pattern"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Essai IA — dressing</title>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="sur-titre">Étape 0 · essai</p>
+      <h1>Ton look, analysé sur ton téléphone</h1>
+      <p class="aide">Choisis une photo de toi en entier (miroir ou photo prise par quelqu'un). Rien n'est envoyé : tout se calcule ici, puis disparaît quand tu fermes la page.</p>
+      <label class="bouton">Choisir une photo<input id="photo" type="file" accept="image/*" hidden /></label>
+    </header>
+
+    <p id="statut" class="statut" role="status">Préparation de l'IA…</p>
+
+    <section id="fiche" hidden>
+      <p id="date" class="date"></p>
+      <div class="look"><img id="detoure" alt="Ton look détouré" /></div>
+
+      <div class="teintes">
+        <div id="cercles" class="cercles" aria-hidden="true"></div>
+        <ul id="noms" class="noms"></ul>
+      </div>
+
+      <hr />
+      <h2>Composition esthétique</h2>
+      <p class="sous-titre">Subjectif · l'avis de l'IA</p>
+      <div id="barre" class="barre" aria-hidden="true"></div>
+      <ul id="legende" class="legende"></ul>
+
+      <h2>Pièces détectées</h2>
+      <div id="pieces" class="grille"></div>
+      <p id="aucune" class="sous-titre" hidden>Aucune pièce repérée sur cette photo.</p>
+
+      <hr />
+      <h2>Temps de calcul</h2>
+      <ul id="temps" class="temps"></ul>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
