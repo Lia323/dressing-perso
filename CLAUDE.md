@@ -81,4 +81,6 @@ Le cahier des charges d'origine est dans `CAHIER-DES-CHARGES.md` (il fait foi sa
   - La page d'essai affiche la date, le look détouré, 3 teintes (cercles, nom, code), la composition esthétique (barre + 4 styles en %), les pièces détectées (cartes : catégorie, description « Mini-jupe rayée brique ») et les temps de calcul.
   - Vérifié (Chromium, 375 px, silhouette dessinée) : démarrage de l'IA ~4 s, analyse ~6 s (repérage 4 s, pièces 1,6 s, styles 0,2 s), aucune requête externe, aucune erreur CSP, pas de débordement à 375 px.
   - PAS vérifiable ici : la justesse sur de vraies photos (interdit d'en mettre dans les tests ; un dessin trompe l'IA) et la vitesse sur iPhone. → Test sur son iPhone avec ses photos (rien n'est envoyé).
-  - Prochaine étape : mettre la page d'essai en ligne pour son iPhone. Il faut son accord (publication) + connecter GitHub à Claude. Dépôt Git local créé, pas encore poussé.
+  - 21/12/2026 : accord pour la mise en ligne sur GitHub Pages. Dépôt GitHub Lia323/dressing-perso créé par elle, en PRIVÉ ; travail poussé sur main (sans pull request, à sa demande).
+  - Publication automatique prête : `.github/workflows/publier.yml` (construit essai-ia, télécharge les modèles, publie sur Pages). Elle échouera tant que Pages n'est pas activé.
+  - BLOCAGE : GitHub Pages n'est pas gratuit pour un dépôt privé. Claude ne peut pas activer Pages lui-même (accès refusé). Question posée : passer le dépôt en public, ou garder privé + autre hébergeur gratuit (compte à créer).
