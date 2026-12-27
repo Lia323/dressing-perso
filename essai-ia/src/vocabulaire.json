@@ -501,5 +501,129 @@
       "fr": "pied-de-poule",
       "en": "houndstooth pattern"
     }
-  ]
+  ],
+  "_note_indices": "Indices : si une pièce repérée commence par ce mot (ou contient ce motif), on ajoute ces points au style (les scores de l'IA vont environ de 15 à 30).",
+  "indices": {
+    "Jogging": {
+      "Streetwear": 4,
+      "Sporty": 4,
+      "Casual": 1
+    },
+    "Sweat": {
+      "Streetwear": 3,
+      "Sporty": 2,
+      "Casual": 2
+    },
+    "Legging": {
+      "Sporty": 4
+    },
+    "Baskets": {
+      "Streetwear": 2,
+      "Sporty": 2,
+      "Casual": 1
+    },
+    "Doudoune": {
+      "Streetwear": 1,
+      "Gorpcore": 2
+    },
+    "T-shirt": {
+      "Casual": 2,
+      "Streetwear": 1
+    },
+    "Jean": {
+      "Casual": 2
+    },
+    "Veste en jean": {
+      "Casual": 2,
+      "Western": 1,
+      "Années 90": 1
+    },
+    "Blazer": {
+      "Bureau": 3,
+      "Chic": 2,
+      "Old money": 1
+    },
+    "Pantalon de tailleur": {
+      "Bureau": 3,
+      "Chic": 2
+    },
+    "Escarpins": {
+      "Chic": 2,
+      "Glamour": 2,
+      "Bureau": 1
+    },
+    "Mocassins": {
+      "Preppy": 2,
+      "Old money": 2,
+      "Dark academia": 1
+    },
+    "Jupe plissée": {
+      "Preppy": 3,
+      "Dark academia": 1
+    },
+    "Ballerines": {
+      "Balletcore": 3,
+      "Parisien": 1
+    },
+    "Blouson en cuir": {
+      "Rock": 3,
+      "Grunge": 1
+    },
+    "Bottes": {
+      "Rock": 1,
+      "Western": 1
+    },
+    "Robe longue": {
+      "Bohème": 2,
+      "Romantique": 1
+    },
+    "Sandales": {
+      "Bohème": 1
+    },
+    "Trench": {
+      "Parisien": 2,
+      "Old money": 1
+    },
+    "Pull": {
+      "Scandinave": 1,
+      "Casual": 1
+    },
+    "Béret": {
+      "Parisien": 3
+    },
+    "Pantalon cargo": {
+      "Streetwear": 3,
+      "Y2K": 1,
+      "Gorpcore": 1
+    },
+    "à carreaux": {
+      "Dark academia": 2,
+      "Preppy": 1,
+      "Grunge": 1
+    },
+    "fleuri": {
+      "Romantique": 2,
+      "Cottagecore": 2
+    },
+    "fleurie": {
+      "Romantique": 2,
+      "Cottagecore": 2
+    },
+    "à pois": {
+      "Rétro": 2,
+      "Coquette": 1
+    },
+    "léopard": {
+      "Glamour": 1,
+      "Rock": 1
+    },
+    "en cuir": {
+      "Rock": 2
+    },
+    "pied-de-poule": {
+      "Dark academia": 1,
+      "Old money": 1,
+      "Parisien": 1
+    }
+  }
 }

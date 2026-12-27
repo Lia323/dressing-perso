@@ -20,8 +20,17 @@ async function vecteurs(phrases) {
     return v.map((x) => +(x / norme).toFixed(5));
   });
 }
+// Plusieurs formulations par style, moyennées : l'avis de l'IA dépend moins d'une tournure de phrase.
+async function moyenne(textes, modeles) {
+  const listes = []; for (const m of modeles) listes.push(await vecteurs(textes.map(m)));
+  return textes.map((_, i) => { const v = listes[0][i].map((_, k) => listes.reduce((s, l) => s + l[i][k], 0)); const n = Math.hypot(...v); return v.map((x) => +(x / n).toFixed(5)); });
+}
 const sortie = {
-  styles: await vecteurs(voc.styles.map((s) => `a full body photo of a person wearing a ${s.en}`)),
+  styles: await moyenne(voc.styles.map((s) => s.en), [
+    (x) => `a full body photo of a person wearing a ${x}`,
+    (x) => `a mirror selfie of a woman wearing a ${x}`,
+    (x) => `a fashion photo of a ${x}`,
+  ]),
   types: {},
   motifs: await vecteurs(voc.motifs.map((m) => `a photo of a garment with ${m.en}`)),
 };

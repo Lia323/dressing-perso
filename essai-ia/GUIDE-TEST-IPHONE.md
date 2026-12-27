@@ -15,6 +15,12 @@ Adresse : https://lia323.github.io/dressing-perso/
 
 Rien n'est envoyé : la photo est analysée dans ton téléphone, puis oubliée quand tu fermes la page.
 
+## Essai bonus : une photo déjà détourée par l'iPhone
+L'iPhone détoure très bien, surtout les cheveux. Pour comparer :
+1. Dans **Photos**, ouvre ta photo et **appuie longuement sur toi** jusqu'à ce qu'un contour lumineux apparaisse.
+2. Relâche, puis touche **Partager…** et **Enregistrer l'image** : une copie sans fond est ajoutée à tes photos.
+3. Dans la page d'essai, choisis cette copie. La ligne « Détourage (IA 3) » affiche alors 0 s : l'appli garde le détourage de l'iPhone.
+
 ## Ce qui m'aide pour la suite
 Pour chaque photo, dis-moi simplement ce qui est juste et ce qui est faux, et les temps affichés.
 Tu peux m'envoyer des **captures d'écran du résultat** si tu es à l'aise (ce sont tes photos : à toi de voir, ce n'est pas obligatoire).
