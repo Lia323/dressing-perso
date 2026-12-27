@@ -84,3 +84,6 @@ Le cahier des charges d'origine est dans `CAHIER-DES-CHARGES.md` (il fait foi sa
   - 21/12/2026 : accord pour la mise en ligne sur GitHub Pages. Dépôt GitHub Lia323/dressing-perso créé par elle, en PRIVÉ ; travail poussé sur main (sans pull request, à sa demande).
   - Publication automatique prête : `.github/workflows/publier.yml` (construit essai-ia, télécharge les modèles, publie sur Pages). Elle échouera tant que Pages n'est pas activé.
   - BLOCAGE : GitHub Pages n'est pas gratuit pour un dépôt privé. Claude ne peut pas activer Pages lui-même (accès refusé). Question posée → RÉPONSE : passer le dépôt en PUBLIC (le code et ce carnet seront lisibles par tous ; photos et données jamais dans le dépôt). À faire par elle : rendre le dépôt public + Pages source « GitHub Actions ». Adresse prévue : https://lia323.github.io/dressing-perso/ (à garder ensuite pour la vraie appli).
+
+## Autre projet noté ici
+- Journal du soir (appli séparée) : décisions et plan dans `journal-du-soir/CLAUDE.md`.
