@@ -86,4 +86,4 @@ Le cahier des charges d'origine est dans `CAHIER-DES-CHARGES.md` (il fait foi sa
   - BLOCAGE : GitHub Pages n'est pas gratuit pour un dépôt privé. Claude ne peut pas activer Pages lui-même (accès refusé). Question posée → RÉPONSE : passer le dépôt en PUBLIC (le code et ce carnet seront lisibles par tous ; photos et données jamais dans le dépôt). À faire par elle : rendre le dépôt public + Pages source « GitHub Actions ». Adresse prévue : https://lia323.github.io/dressing-perso/ (à garder ensuite pour la vraie appli).
 
 ## Autre projet noté ici
-- Journal du soir (appli séparée) : décisions et plan dans `journal-du-soir/CLAUDE.md`.
+- Lueur, le journal du soir (appli séparée) : tout est dans son propre dépôt, `Lia323/journal-du-soir`. Ses décisions et son plan sont dans son `CLAUDE.md`.
