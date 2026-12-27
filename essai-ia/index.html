@@ -14,6 +14,11 @@
       <h1>Ton look, analysé sur ton téléphone</h1>
       <p class="aide">Choisis une photo de toi en entier (miroir ou photo prise par quelqu'un). Rien n'est envoyé : tout se calcule ici, puis disparaît quand tu fermes la page.</p>
       <label class="bouton">Choisir une photo<input id="photo" type="file" accept="image/*" hidden /></label>
+      <div class="choix-ia" id="choix-ia" role="group" aria-label="IA des styles et des pièces">
+        <span>IA des styles et des pièces :</span>
+        <button type="button" data-ia="standard" aria-pressed="true">Standard</button>
+        <button type="button" data-ia="mode" aria-pressed="false">Mode</button>
+      </div>
     </header>
 
     <p id="statut" class="statut" role="status">Préparation de l'IA…</p>

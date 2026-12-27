@@ -96,3 +96,8 @@ Le cahier des charges d'origine est dans `CAHIER-DES-CHARGES.md` (il fait foi sa
   - Photo 2 (ensemble de jogging) : pièces inventées, silhouette coupée ; couleurs justes ; composition absurde (glamour / old money au lieu de streetwear).
   - Corrections techniques lancées par Claude : 2ᵉ passage plus fin sur le bas du corps (pieds) ; IA de détourage dédiée MODNet (6,6 Mo) pour les bords et les cheveux ; accepter une photo déjà détourée par l'iPhone ; teintes moins sensibles aux ombres ; nettoyage des pièces fantômes ; styles appuyés sur les pièces repérées (jogging → streetwear…).
   - Question posée : passer à une IA spécialisée mode (Marqo fashionSigLIP, +50 à 80 Mo) pour les types de pièces, les motifs et les styles.
+- 27/12/2026 — Elle accepte d'essayer l'IA spécialisée mode.
+  - `Marqo/marqo-fashionSigLIP`, partie image, version int8 (90 Mo), lancée directement avec onnxruntime-web (même module `onnxruntime-web/webgpu` que transformers.js, pour n'avoir qu'un moteur). Préparation SigLIP : 224 × 224, valeurs entre -1 et 1. Partie « mots » (106 Mo) sur l'ordinateur : `outils-ia/calculer-textes-mode.mjs` → `essai-ia/src/vecteurs-textes-mode.json` (dim 768, texte en minuscules, 64 jetons).
+  - int8 choisie plutôt que q4 (59 Mo) : 2× plus rapide dans le navigateur (0,65 s contre 1,3 s par image sur l'ordinateur de Claude), plus fidèle. Si Mode gagne et remplace Standard : ~150 Mo au total (+78 Mo).
+  - Page d'essai : interrupteur « Standard / Mode » ; l'IA mode se charge à la demande ; basculer recalcule seulement les pièces et les styles sur la même photo.
+  - En attente : sa comparaison sur iPhone (justesse + temps).

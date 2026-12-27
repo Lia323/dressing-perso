@@ -5,6 +5,7 @@ import { dirname } from 'node:path';
 const FICHIERS = {
   'Xenova/segformer_b2_clothes': ['config.json', 'preprocessor_config.json', 'onnx/model_quantized.onnx'],
   'Xenova/modnet': ['config.json', 'preprocessor_config.json', 'onnx/model_quantized.onnx'],
+  'Marqo/marqo-fashionSigLIP': ['onnx/vision_model_int8.onnx'],
   'Xenova/mobileclip_s0': ['config.json', 'preprocessor_config.json', 'onnx/vision_model_quantized.onnx'],
 };
 for (const [modele, fichiers] of Object.entries(FICHIERS)) for (const f of fichiers) {

@@ -15,6 +15,13 @@ Adresse : https://lia323.github.io/dressing-perso/
 
 Rien n'est envoyé : la photo est analysée dans ton téléphone, puis oubliée quand tu fermes la page.
 
+## Comparer les deux IA des styles et des pièces
+Sous le bouton « Choisir une photo », l'interrupteur **Standard / Mode** :
+- **Standard** : la petite IA généraliste (celle du 1er essai).
+- **Mode** : l'IA entraînée sur des photos de mode. La première fois, elle télécharge 90 Mo (en Wi-Fi de préférence).
+
+Analyse une photo, puis touche l'autre bouton : seules les pièces et la composition esthétique sont recalculées, sur la même photo. Pour chaque photo, dis-moi laquelle est la plus juste (styles, noms des pièces, motifs) et les temps affichés.
+
 ## Essai bonus : une photo déjà détourée par l'iPhone
 L'iPhone détoure très bien, surtout les cheveux. Pour comparer :
 1. Dans **Photos**, ouvre ta photo et **appuie longuement sur toi** jusqu'à ce qu'un contour lumineux apparaisse.

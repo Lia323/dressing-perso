@@ -3,7 +3,9 @@ import { env, pipeline, RawImage, AutoImageProcessor, CLIPVisionModelWithProject
 import { nommer, rgbVersLab, distance, rgbVersHex, type Lab } from './noms-couleurs';
 import voc from './vocabulaire.json';
 import { accorderCouleur, accorderMotif, type Genre } from './accords';
-import vecteurs from './vecteurs-textes.json';
+import vecteursStandard from './vecteurs-textes.json';
+import vecteursMode from './vecteurs-textes-mode.json';
+import * as ort from 'onnxruntime-web/webgpu'; // même moteur que l'outil d'IA (un seul moteur chargé)
 
 // --- Réglages : tout est servi par l'appli elle-même, jamais par internet ---
 const BASE = import.meta.env.BASE_URL;
@@ -14,6 +16,13 @@ env.useBrowserCache = false; // le service worker s'en chargera dans la vraie ap
 const wasm = env.backends.onnx.wasm!;
 wasm.wasmPaths = new URL(`${BASE}ort/`, location.href).href;
 wasm.numThreads = 1; // plus fiable sur iPhone
+ort.env.wasm.wasmPaths = wasm.wasmPaths; ort.env.wasm.numThreads = 1;
+
+// Deux IA « image ↔ mots » à comparer : Standard (MobileCLIP, 12 Mo) et Mode (Marqo fashionSigLIP, 90 Mo, chargée à la demande).
+type Vecteurs = { styles: number[][]; types: Record<string, number[][]>; motifs: number[][] };
+let iaChoisie: 'standard' | 'mode' = 'standard';
+let sessionMode: ort.InferenceSession | null = null;
+const vecteursActifs = (): Vecteurs => (iaChoisie === 'mode' ? vecteursMode : vecteursStandard) as Vecteurs;
 
 // Étiquettes du modèle de vêtements
 const NOMS_LABELS: Record<string, number> = { Background: 0, Hat: 1, Hair: 2, Sunglasses: 3, 'Upper-clothes': 4, Skirt: 5, Pants: 6, Dress: 7, Belt: 8,
@@ -161,9 +170,21 @@ function carre(decoupe: HTMLCanvasElement, fond: string, taille = 256): HTMLCanv
 }
 
 async function vecteurImage(c: HTMLCanvasElement): Promise<Float32Array> {
-  const entrees = await processeur(RawImage.fromCanvas(c));
-  const { image_embeds } = await vision(entrees);
-  const v = image_embeds.data as Float32Array;
+  let v: Float32Array;
+  if (iaChoisie === 'mode') {
+    // Préparation propre à SigLIP : image 224 × 224, valeurs ramenées entre -1 et 1.
+    const t = document.createElement('canvas'); t.width = t.height = 224;
+    t.getContext('2d')!.drawImage(c, 0, 0, 224, 224);
+    const d = t.getContext('2d')!.getImageData(0, 0, 224, 224).data;
+    const x = new Float32Array(3 * 224 * 224);
+    for (let i = 0; i < 224 * 224; i++) for (let k = 0; k < 3; k++) x[k * 224 * 224 + i] = d[i * 4 + k] / 127.5 - 1;
+    const out = await sessionMode!.run({ pixel_values: new ort.Tensor('float32', x, [1, 3, 224, 224]) });
+    v = out.image_embeds.data as Float32Array;
+  } else {
+    const entrees = await processeur(RawImage.fromCanvas(c));
+    const { image_embeds } = await vision(entrees);
+    v = image_embeds.data as Float32Array;
+  }
   const n = Math.hypot(...v);
   return v.map((x) => x / n);
 }
@@ -259,10 +280,10 @@ async function detecterPieces(c: HTMLCanvasElement, cats: Uint8Array, alpha: Uin
     if (!image) continue;
     const v = await vecteurImage(carre(image, FOND_CARTE));
     const types = (voc.types as Record<string, { fr: string; cat: string; g: string }[]>)[String(p.label)];
-    const t = meilleur(v, (vecteurs.types as Record<string, number[][]>)[String(p.label)]);
+    const t = meilleur(v, (vecteursActifs().types as Record<string, number[][]>)[String(p.label)]);
     const type = types[t.i]; const g = type.g as Genre;
     // Motif seulement s'il bat nettement « uni » (indice 0) : mieux vaut ne rien dire que se tromper.
-    const scMotifs = vecteurs.motifs.map((m) => scalaire(v, m));
+    const scMotifs = vecteursActifs().motifs.map((m) => scalaire(v, m));
     const couleurs = teintes(c, cats, (v) => garder(v), 3, a);
     const unie = (couleurs[0]?.part ?? 1) > 0.8; // une couleur couvre 80 % de la pièce : pas de dessin possible
     let im = 0; scMotifs.forEach((s, i) => {
@@ -283,7 +304,7 @@ async function detecterPieces(c: HTMLCanvasElement, cats: Uint8Array, alpha: Uin
 // + indices tirés des pièces repérées (un jogging et des baskets pèsent vers streetwear/sporty, etc.)
 async function composition(detoure: HTMLCanvasElement, pieces: Piece[]) {
   const v = await vecteurImage(carre(detoure, '#ffffff'));
-  const sc = vecteurs.styles.map((t) => scalaire(v, t) * 100);
+  const sc = vecteursActifs().styles.map((t) => scalaire(v, t) * 100);
   const indices = voc.indices as Record<string, Record<string, number>>;
   for (const p of pieces) for (const [mot, poids] of Object.entries(indices)) {
     if (!p.description.toLowerCase().startsWith(mot.toLowerCase()) && !p.description.toLowerCase().includes(` ${mot.toLowerCase()}`)) continue;
@@ -336,6 +357,26 @@ function afficher(detoure: HTMLCanvasElement, ts: Teinte[], styles: { nom: strin
   $('fiche').hidden = false;
 }
 
+let derniere: { c: HTMLCanvasElement; cats: Uint8Array; alpha: Uint8Array; detoure: HTMLCanvasElement; ts: Teinte[] } | null = null;
+
+async function chargerIaMode() {
+  if (sessionMode) return;
+  statut.textContent = "Chargement de l'IA mode (90 Mo la première fois)…";
+  const t0 = performance.now();
+  sessionMode = await ort.InferenceSession.create(`${BASE}modeles/Marqo/marqo-fashionSigLIP/onnx/vision_model_int8.onnx`, { executionProviders: ['wasm'] });
+  statut.textContent = `IA mode prête en ${((performance.now() - t0) / 1000).toFixed(1)} s.`;
+}
+
+// Refait seulement les étapes de l'IA 2 (pièces + styles) sur la même photo, avec l'IA choisie.
+async function reanalyser() {
+  if (!derniere) return;
+  const { c, cats, alpha, detoure, ts } = derniere;
+  temps.length = 0;
+  const pieces = await chrono(`Pièces détectées (IA ${iaChoisie})`, () => detecterPieces(c, cats, alpha));
+  const styles = await chrono(`Composition esthétique (IA ${iaChoisie})`, () => composition(detoure, pieces));
+  afficher(detoure, ts, styles, pieces);
+}
+
 async function analyser(f: File) {
   temps.length = 0;
   const bouton = $<HTMLInputElement>('photo'); bouton.disabled = true;
@@ -347,8 +388,9 @@ async function analyser(f: File) {
     const detoure = decouper(c, alpha);
     if (!detoure || alpha.reduce((n, a) => n + (a > 127 ? 1 : 0), 0) < alpha.length * 0.02) throw new Error('personne non trouvée');
     const ts = await chrono('Teintes', () => teintes(c, cats, (v) => VETEMENTS.includes(v), 3, alpha));
-    const pieces = await chrono('Pièces détectées (IA 2)', () => detecterPieces(c, cats, alpha));
-    const styles = await chrono('Composition esthétique (IA 2)', () => composition(detoure, pieces));
+    derniere = { c, cats, alpha, detoure, ts };
+    const pieces = await chrono(`Pièces détectées (IA ${iaChoisie})`, () => detecterPieces(c, cats, alpha));
+    const styles = await chrono(`Composition esthétique (IA ${iaChoisie})`, () => composition(detoure, pieces));
     afficher(detoure, ts, styles, pieces);
     statut.textContent = '';
   } catch (e) {
@@ -369,3 +411,20 @@ $<HTMLInputElement>('photo').addEventListener('change', (e) => {
   const f = (e.target as HTMLInputElement).files?.[0];
   if (f) analyser(f);
 });
+
+// Interrupteur Standard / Mode
+document.querySelectorAll<HTMLButtonElement>('#choix-ia button').forEach((b) => b.addEventListener('click', async () => {
+  const choix = b.dataset.ia as 'standard' | 'mode';
+  if (choix === iaChoisie) return;
+  document.querySelectorAll<HTMLButtonElement>('#choix-ia button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  try {
+    if (choix === 'mode') await chargerIaMode();
+    iaChoisie = choix;
+    await reanalyser();
+    if (!derniere) statut.textContent = `IA ${choix === 'mode' ? 'mode' : 'standard'} choisie. Choisis une photo.`;
+  } catch (e) {
+    console.error(e); statut.textContent = "L'IA mode n'a pas pu démarrer sur ce téléphone.";
+    (window as unknown as { __erreur: string }).__erreur = String(e);
+  }
+}));
+
