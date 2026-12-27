@@ -101,3 +101,4 @@ Le cahier des charges d'origine est dans `CAHIER-DES-CHARGES.md` (il fait foi sa
   - int8 choisie plutôt que q4 (59 Mo) : 2× plus rapide dans le navigateur (0,65 s contre 1,3 s par image sur l'ordinateur de Claude), plus fidèle. Si Mode gagne et remplace Standard : ~150 Mo au total (+78 Mo).
   - Page d'essai : interrupteur « Standard / Mode » ; l'IA mode se charge à la demande ; basculer recalcule seulement les pièces et les styles sur la même photo.
   - En attente : sa comparaison sur iPhone (justesse + temps).
+- 27/12/2026 — Après la comparaison Standard / Mode (« toujours la même chose »), elle décide d'ABANDONNER le projet (lassée). Rien n'est supprimé : le code, ce carnet et la page d'essai restent là si elle veut reprendre un jour. Piste en cas de reprise : une version sans IA (photo détourée avec « Copier le sujet » de l'iPhone, pièces et styles choisis à la main, teintes calculées automatiquement), qui ne dépend pas de la justesse de l'IA.
